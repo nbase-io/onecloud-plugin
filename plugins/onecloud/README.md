@@ -25,6 +25,10 @@ You need a OneCloud account. The first time a tool is used, your browser opens t
 
 Disconnect at any time in the OneCloud console under **Account settings > Connected apps**.
 
+## Tools
+
+The plugin offers the tools needed to deploy and operate apps. It has no tools that make payments, reveal secret values or run shell commands. To use every OneCloud tool, connect `https://dash.onecloud.im/mcp` directly instead; see the [guide](https://docs.onecloud.im/en/tools/mcp/).
+
 ## What it sends
 
 Tool calls go to `https://dash.onecloud.im/mcp`. They contain what the task needs, such as project names, settings, and the source files you ask to deploy. Deleting, rolling back, and removing domains or variables need your approval.
