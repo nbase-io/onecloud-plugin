@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "onecloud": {
+      "type": "streamable-http",
+      "url": "https://dash.onecloud.im/mcp?tools=directory"
+    }
+  }
+}

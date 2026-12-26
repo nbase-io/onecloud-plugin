@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onecloud": {
+      "type": "http",
+      "url": "https://dash.onecloud.im/mcp"
+    }
+  }
+}

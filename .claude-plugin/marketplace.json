@@ -1,0 +1,18 @@
+{
+  "name": "onecloud",
+  "owner": {
+    "name": "OneCloud",
+    "email": "support@onecloud.im"
+  },
+  "metadata": {
+    "description": "OneCloud for Claude"
+  },
+  "plugins": [
+    {
+      "name": "onecloud",
+      "source": "./plugins/onecloud",
+      "description": "Deploy and operate apps, databases and scheduled jobs on OneCloud: ship a container image, a GitHub repository or code from the chat, then read logs, fix failed deployments, connect domains and check metrics.",
+      "category": "deployment"
+    }
+  ]
+}

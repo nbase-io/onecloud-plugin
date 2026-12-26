@@ -1,0 +1,29 @@
+{
+  "name": "onecloud",
+  "displayName": "OneCloud",
+  "version": "1.0.0",
+  "description": "Deploy and operate apps, databases and scheduled jobs on OneCloud: ship a container image, a GitHub repository or code from the chat, then read logs, fix failed deployments, connect domains and check metrics.",
+  "author": {
+    "name": "OneCloud",
+    "email": "support@onecloud.im",
+    "url": "https://www.onecloud.im"
+  },
+  "homepage": "https://www.onecloud.im",
+  "repository": "https://github.com/nbase-io/onecloud-plugin",
+  "license": "MIT",
+  "keywords": [
+    "onecloud",
+    "deploy",
+    "hosting",
+    "paas",
+    "database",
+    "postgres",
+    "logs",
+    "devops"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.onecloud.im/en/tools/mcp/",
+  "supportUrl": "https://dash.onecloud.im/support",
+  "privacyPolicyUrl": "https://dash.onecloud.im/privacy",
+  "termsOfServiceUrl": "https://dash.onecloud.im/terms"
+}

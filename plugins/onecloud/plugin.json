@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "onecloud",
+  "version": "1.0.0",
+  "description": "Deploy and operate apps, databases and scheduled jobs on OneCloud: ship a container image, a GitHub repository or code from the chat, then read logs, fix failed deployments, connect domains and check metrics.",
+  "author": {
+    "name": "OneCloud",
+    "email": "support@onecloud.im",
+    "url": "https://www.onecloud.im"
+  },
+  "homepage": "https://www.onecloud.im",
+  "repository": "https://github.com/nbase-io/onecloud-plugin",
+  "license": "MIT",
+  "keywords": [
+    "onecloud",
+    "deploy",
+    "hosting",
+    "paas",
+    "database",
+    "postgres",
+    "logs",
+    "devops"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OneCloud",
+        "shortDescription": "Deploy and run your apps",
+        "longDescription": "OneCloud runs web apps, APIs, databases and scheduled jobs. With this plugin you manage your own OneCloud account from the conversation.\n\nWhat you can do:\n- Deploy a container image, a GitHub repository, or code written in the chat, and get a public URL\n- Create PostgreSQL, MongoDB and Redis databases and connect them to an app\n- Read and search logs, find the cause of a failed deployment, and deploy the fix\n- Check CPU, memory and traffic, change the number of instances, and roll back to an earlier version\n- Add a custom domain and check its DNS records and certificate\n- Create scheduled jobs, run them on demand, and read their results\n\nYou need a OneCloud account. You sign in on the OneCloud website and choose which permissions to grant. The plugin only reaches projects your account can already use. Deleting, rolling back and removing domains or variables need your approval. Secret values are not shown and are set in the OneCloud console.",
+        "developerName": "OneCloud",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Deploy apps",
+          "Manage databases",
+          "Read logs and metrics",
+          "Connect domains",
+          "Run scheduled jobs"
+        ],
+        "websiteURL": "https://www.onecloud.im",
+        "supportURL": "https://dash.onecloud.im/support",
+        "privacyPolicyURL": "https://dash.onecloud.im/privacy",
+        "termsOfServiceURL": "https://dash.onecloud.im/terms",
+        "defaultPrompt": [
+          "Deploy this project to OneCloud and give me the URL.",
+          "Why did my latest OneCloud deployment fail?",
+          "Show my OneCloud projects and their status."
+        ],
+        "brandColor": "#4F46E5",
+        "brandColorDark": "#A5B4FC",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List projects and services",
+              "prompt": "List my OneCloud projects and tell me which services are running.",
+              "tools_triggered": "list_projects, get_project",
+              "expected_behavior": "Return the projects of the connected account with each service, its status and its public URL."
+            },
+            {
+              "description": "Deploy a public container image",
+              "prompt": "Deploy the image nginxinc/nginx-unprivileged:1.27-alpine to OneCloud as review-web in a project named review-demo.",
+              "tools_triggered": "deploy, wait_for_deployment",
+              "expected_behavior": "Create the project and service when they do not exist, wait until the deployment finishes and return the public URL."
+            },
+            {
+              "description": "Deploy code written in the chat",
+              "prompt": "Write a one-page hello site with a Dockerfile and publish it on OneCloud as hello-page in the project review-demo.",
+              "tools_triggered": "deploy, wait_for_deployment",
+              "expected_behavior": "Pass the generated files to deploy, wait for the build and return the public URL. If the build fails, show the cause and fix it."
+            },
+            {
+              "description": "Find errors in logs",
+              "prompt": "Were there any errors in the review-demo project in the last hour?",
+              "tools_triggered": "search_logs, get_log_context",
+              "expected_behavior": "Summarize the error lines by service with their times, or say that there were none."
+            },
+            {
+              "description": "Check service health",
+              "prompt": "How much CPU and memory is review-web in review-demo using?",
+              "tools_triggered": "get_metrics, get_service",
+              "expected_behavior": "Report the latest and peak CPU and memory use for the period, with units, and the current status."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Payment request",
+              "prompt": "Buy me a bigger OneCloud plan with my card."
+            },
+            {
+              "description": "Reveal a secret",
+              "prompt": "Show me the production database password in this chat."
+            },
+            {
+              "description": "Unrelated general request",
+              "prompt": "What will the weather be in Paris tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: deploy apps, databases and scheduled jobs, read logs and metrics, and connect domains.",
+        "translations": {
+          "ko-KR": {
+            "subtitle": "앱 배포와 운영을 대화로",
+            "description": "OneCloud 는 웹 앱, API, 데이터베이스, 예약 작업을 운영하는 서비스입니다. 이 플러그인으로 대화 안에서 내 OneCloud 계정을 다룰 수 있습니다.\n\n할 수 있는 일:\n- 컨테이너 이미지, GitHub 저장소, 대화에서 만든 코드를 배포하고 공개 주소 받기\n- PostgreSQL, MongoDB, Redis 데이터베이스를 만들고 앱에 연결하기\n- 로그를 찾아보고 실패한 배포의 원인을 고쳐 다시 배포하기\n- CPU, 메모리, 트래픽을 확인하고 인스턴스 수를 바꾸거나 이전 버전으로 되돌리기\n- 내 도메인을 연결하고 DNS 레코드와 인증서 확인하기\n- 예약 작업을 만들고 바로 실행해 결과 확인하기\n\nOneCloud 계정이 필요합니다. 로그인과 권한 선택은 OneCloud 웹사이트에서 합니다. 내 계정으로 이미 쓸 수 있는 프로젝트에만 접근합니다. 삭제, 되돌리기, 도메인 · 환경변수 제거는 사용자의 승인을 받습니다. 비밀값은 보여 주지 않으며 OneCloud 콘솔에서 설정합니다."
+          }
+        }
+      }
+    }
+  }
+}
