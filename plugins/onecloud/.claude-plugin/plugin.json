@@ -21,7 +21,7 @@
     "logs",
     "devops"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.onecloud.im/en/tools/mcp/",
   "supportUrl": "https://dash.onecloud.im/support",
   "privacyPolicyUrl": "https://dash.onecloud.im/privacy",
