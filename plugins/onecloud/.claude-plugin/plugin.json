@@ -1,7 +1,7 @@
 {
   "name": "onecloud",
   "displayName": "OneCloud",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Deploy and operate apps, databases and scheduled jobs on OneCloud: ship a container image, a GitHub repository or code from the chat, then read logs, fix failed deployments, connect domains and check metrics.",
   "author": {
     "name": "OneCloud",

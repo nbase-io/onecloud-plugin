@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "onecloud",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Deploy and operate apps, databases and scheduled jobs on OneCloud: ship a container image, a GitHub repository or code from the chat, then read logs, fix failed deployments, connect domains and check metrics.",
   "author": {
     "name": "OneCloud",
@@ -104,7 +104,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release: deploy apps, databases and scheduled jobs, read logs and metrics, and connect domains.",
+        "release_notes": "New OneCloud icon. Deploy apps, databases and scheduled jobs, read logs and metrics, and connect domains.",
         "translations": {
           "ko-KR": {
             "subtitle": "앱 배포와 운영을 대화로",
